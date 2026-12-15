@@ -3,9 +3,10 @@
 services:
   - type: web
     name: ai-desktop-web
-    env: docker
     # Your structure: RexClaw/AI-Desktop-Web/Dockerfile (no "main/" folder)
+    runtime: docker
     dockerfilePath: ./Dockerfile
+    dockerContext: .
     plan: free
     region: oregon
     branch: main
