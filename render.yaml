@@ -1,0 +1,58 @@
+# render.yaml - Blueprint for AI-Desktop-Web deployment
+# Deploy: Render Dashboard → New → Blueprint → Connect this repo
+# IMPORTANT: Set secret values in Render Dashboard → Environment, NOT in this file
+
+services:
+  - type: web
+    name: ai-desktop-web
+    env: docker
+    # Adjust this path to match your GitHub repo structure at https://github.com/AdrianMbli/RexClaw
+    # - If repo root has AI-Desktop-Web/ directly: ./AI-Desktop-Web/Dockerfile
+    # - If files are in "main/" subfolder: ./main/AI-Desktop-Web/Dockerfile
+    # - If files are in "ai/" subfolder: ./ai/AI-Desktop-Web/Dockerfile
+    # - If web project IS the repo root (Dockerfile at root): ./Dockerfile
+    dockerfilePath: ./main/AI-Desktop-Web/Dockerfile
+    plan: free
+    region: oregon
+    branch: main
+    autoDeploy: true
+    envVars:
+      # LLM Configuration - SET THESE IN RENDER DASHBOARD (sync: false)
+      - key: LLM_BASE_URL
+        value: http://127.0.0.1:31415/v1
+        sync: false
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_MODEL
+        value: auto
+        sync: false
+
+      # Discord OAuth - SET THESE IN RENDER DASHBOARD (sync: false)
+      - key: DISCORD_CLIENT_ID
+        sync: false
+      - key: DISCORD_CLIENT_SECRET
+        sync: false
+      - key: DISCORD_REDIRECT_URI
+        value: https://rexclaw.onrender.com/auth/discord/callback
+        sync: false
+
+      # SignOps SMTP - SET THESE IN RENDER DASHBOARD (sync: false)
+      - key: SIGNOPS_API_KEY
+        sync: false
+      - key: SIGNOPS_BASE_URL
+        value: https://api.signops.dev
+        sync: false
+
+      # JWT Authentication - SET THESE IN RENDER DASHBOARD (sync: false)
+      - key: JWT_KEY
+        sync: false
+      - key: JWT_ISSUER
+        value: AI-Desktop
+        sync: false
+      - key: JWT_AUDIENCE
+        value: AI-Desktop-Users
+        sync: false
+
+      # Required by Render
+      - key: ASPNETCORE_URLS
+        value: http://0.0.0.0:10000
