@@ -1,50 +1,43 @@
-# render.yaml - Blueprint for AI-Desktop-Web deployment
-# Deploy: Render Dashboard → New → Blueprint → Connect this repo
-# IMPORTANT: Set secret values in Render Dashboard → Environment, NOT in this file
+# render.yaml - Upload to https://github.com/AdrianMbli/RexClaw (repo root)
 
 services:
   - type: web
     name: ai-desktop-web
     env: docker
-    # Adjust this path to match your GitHub repo structure at https://github.com/AdrianMbli/RexClaw
-    # - If repo root has AI-Desktop-Web/ directly: ./AI-Desktop-Web/Dockerfile
-    # - If files are in "main/" subfolder: ./main/AI-Desktop-Web/Dockerfile
-    # - If files are in "ai/" subfolder: ./ai/AI-Desktop-Web/Dockerfile
-    # - If web project IS the repo root (Dockerfile at root): ./Dockerfile
-    dockerfilePath: ./main/AI-Desktop-Web/Dockerfile
+    # Your structure: RexClaw/AI-Desktop-Web/Dockerfile (no "main/" folder)
+    dockerfilePath: ./AI-Desktop-Web/Dockerfile
     plan: free
     region: oregon
     branch: main
     autoDeploy: true
     envVars:
-      # LLM Configuration - SET THESE IN RENDER DASHBOARD (sync: false)
-      - key: LLM_BASE_URL
-        value: http://127.0.0.1:31415/v1
+      # LLM - SET VALUES IN RENDER DASHBOARD (not here)
+      - key: http://127.0.0.1:31415/v1
         sync: false
-      - key: LLM_API_KEY
+      - key: freellmapi-3be4a9bce43c6c3f8000378f27a474233591b1bd596e3099
         sync: false
       - key: LLM_MODEL
         value: auto
         sync: false
 
-      # Discord OAuth - SET THESE IN RENDER DASHBOARD (sync: false)
-      - key: DISCORD_CLIENT_ID
+      # Discord OAuth - SET IN RENDER DASHBOARD
+      - key: DISCORD_CLIENT_ID 
         sync: false
       - key: DISCORD_CLIENT_SECRET
         sync: false
       - key: DISCORD_REDIRECT_URI
-        value: https://rexclaw.onrender.com/auth/discord/callback
+        value: https://ai-desktop-web.onrender.com/auth/discord/callback
         sync: false
 
-      # SignOps SMTP - SET THESE IN RENDER DASHBOARD (sync: false)
-      - key: SIGNOPS_API_KEY
+      # SignOps SMTP - SET IN RENDER DASHBOARD
+      - key: 536f7bc1cf15c70c8672de2355596b2b
         sync: false
-      - key: SIGNOPS_BASE_URL
-        value: https://api.signops.dev
+      - key: MAILJET_BASE_URL
+        value: https://api.mailjet.com
         sync: false
 
-      # JWT Authentication - SET THESE IN RENDER DASHBOARD (sync: false)
-      - key: JWT_KEY
+      # JWT - SET IN RENDER DASHBOARD
+      - key: 946/dm8tAWlE+k/soM6Rt8fHdf6YVbJzTobnXjteTLs=
         sync: false
       - key: JWT_ISSUER
         value: AI-Desktop
@@ -53,6 +46,6 @@ services:
         value: AI-Desktop-Users
         sync: false
 
-      # Required by Render
+      # Render required
       - key: ASPNETCORE_URLS
         value: http://0.0.0.0:10000
