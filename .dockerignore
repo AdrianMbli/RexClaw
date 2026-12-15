@@ -1,0 +1,44 @@
+# Dependencies
+bin/
+obj/
+ClientApp/node_modules/
+
+# Build outputs
+dist/
+build/
+out/
+
+# IDE
+.vs/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# Test
+TestResults/
+coverage/
+
+# Docker
+Dockerfile
+.dockerignore
+
+# Misc
+*.user
+*.suo
