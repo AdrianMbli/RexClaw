@@ -5,7 +5,7 @@ services:
     name: ai-desktop-web
     env: docker
     # Your structure: RexClaw/AI-Desktop-Web/Dockerfile (no "main/" folder)
-    dockerfilePath: ./AI-Desktop-Web/Dockerfile
+    dockerfilePath: ./Dockerfile
     plan: free
     region: oregon
     branch: main
