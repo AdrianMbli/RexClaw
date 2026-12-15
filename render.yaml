@@ -1,0 +1,54 @@
+# render.yaml - Blueprint for AI-Desktop-Web deployment
+# Deploy: Render Dashboard → New → Blueprint → Connect this repo
+
+services:
+  - type: web
+    name: ai-desktop-web
+    env: docker
+    dockerfilePath: ./AI-Desktop-Web/Dockerfile
+    # For native .NET instead of Docker, use:
+    # env: dotnet
+    # buildCommand: dotnet publish -c Release -o out
+    # startCommand: dotnet out/AI-Desktop-Web.dll
+    # dockerfilePath is ignored for native
+    plan: free
+    region: oregon
+    branch: main
+    autoDeploy: true
+    envVars:
+      # LLM Configuration (your free LLM endpoint)
+      - key: LLM_BASE_URL
+        value: http://127.0.0.1:31415/v1
+      - key: LLM_API_KEY
+        value: freellmapi-3be4a9bce43c6c3f8000378f27a474233591b1bd596e3099
+      - key: LLM_MODEL
+        value: auto
+
+      # Discord OAuth
+      - key: DISCORD_CLIENT_ID
+        value: 1582102093509169266
+      - key: DISCORD_CLIENT_SECRET
+        value: anRNW_2gqWQgbzP52lZErn408APKPhj6
+      - key: DISCORD_REDIRECT_URI
+        value: https://rexclaw.onrender.com/auth/discord/callback
+
+      # SignOps SMTP
+      - key: SIGNOPS_API_KEY
+        value: sk_test_i5khdeMIVrZwr49Ytb14lYOKKmZ2
+      - key: SIGNOPS_BASE_URL
+        value: https://api.signops.dev
+
+      # JWT Authentication
+      - key: JWT_KEY
+        value: rnd_jXzsFOHKVOTVrku9UO9aNRCZa0bx
+      - key: JWT_ISSUER
+        value: AI-Desktop
+      - key: JWT_AUDIENCE
+        value: AI-Desktop-Users
+
+      # Required by Render
+      - key: ASPNETCORE_URLS
+        value: http://0.0.0.0:10000
+
+      # Optional: Health check path
+      # healthCheckPath: /api/health
